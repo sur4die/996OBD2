@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<OBD2>
+  <init>
+    <command send="atz" />
+    <command send="ate0" />
+    <command send="atl0" />
+    <command send="ats0" />
+    <command send="ath0" />
+    <command send="atal" />
+    <command send="sti" />
+    <command send="stp23" />
+    <command send="atib10" />
+    <command send="atiia11" />
+    <command send="atkw0" />
+    <command send="atat2" />
+    <command send="atstff" />
+    <command send="atsh8111f1" />
+    <command send="atwm8111f13e" />
+    <command send="atsw64" />
+    <command send="atsi" />
+    <command send="1089" />
+  </init>
+  <rotation>
+    <!-- ME72 formulas follow mappings/README.md: bytes are little-endian. FormulaType 0 uses (raw-DataC)/DataA*DataD-DataB; FormulaType 1 uses signed raw/DataA*DataD-DataB. Signed values use the high-byte sign bit. -->
+    <command send="2104" skipCount="60">
+      <values>
+        <value units="%" conversion="((B1)/256*2)" name="Porsche ME72: Oxygen sensor integrator bank 2" />
+        <value units="%" conversion="((B3)/65536*512)" name="Porsche ME72: Adaption range 2 (FRA) bank 1" />
+        <value units="" conversion="(((B4+B5*256)-((B5&gt;&gt;7)*65536))/65536*3072)" name="Porsche ME72: Adaption range 1 (RKAT) bank 1" />
+        <value units="" conversion="(((B6+B7*256)-((B7&gt;&gt;7)*65536))/65536*3072)" name="Porsche ME72: Relative fuel quantity" />
+        <value units="" conversion="((B8)*0.0052156-0.2)" name="Porsche ME72: O2 sensor voltage ahead of cat. conv. - bank 1" />
+        <value units="" conversion="((B9)*0.0052156-0.2)" name="Porsche ME72: O2 sensor voltage behind cat. conv. - bank 1" />
+        <value units="" conversion="((B10-((B10&gt;&gt;7)*256))/100)" name="Porsche ME72: Regulator delay behind cat. conv. bank 1" />
+        <value units="" conversion="(((B16+B17*256))/100)" name="Porsche ME72: Sensor-signal period ah. of cat. c. bank 1" />
+        <value units="" conversion="((B19)*64)" name="Porsche ME72: O2 sensor resistance ahead of c. c. bank 1" />
+        <value units="" conversion="((B20)*64)" name="Porsche ME72: O2 sensor resistance behind c. c. bank 1" />
+      </values>
+    </command>
+    <command send="2105" skipCount="60">
+      <values>
+        <value units="%" conversion="((B1)/256*2)" name="Porsche ME72: Oxygen sensor integrator bank 2" />
+        <value units="%" conversion="((B3)/65536*512)" name="Porsche ME72: Adaption range 2 (FRA) bank 2" />
+        <value units="" conversion="(((B4+B5*256)-((B5&gt;&gt;7)*65536))/65536*3072)" name="Porsche ME72: Adaption range 1 (RKAT) bank 2" />
+        <value units="" conversion="(((B6+B7*256)-((B7&gt;&gt;7)*65536))/65536*3072)" name="Porsche ME72: Relative fuel quantity bank 2" />
+        <value units="" conversion="((B8)*0.0052156-0.2)" name="Porsche ME72: O2 sensor voltage ahead of cat. c. bank 2" />
+        <value units="" conversion="((B9)*0.0052156-0.2)" name="Porsche ME72: O2 sensor voltage behind cat. conv. bank 2" />
+        <value units="" conversion="((B10-((B10&gt;&gt;7)*256))/100)" name="Porsche ME72: Regulator delay behind cat. conv. bank 2" />
+        <value units="" conversion="(((B16+B17*256))/100)" name="Porsche ME72: Sensor-signal period ah. of cat. c. bank 2" />
+        <value units="" conversion="((B19)*64)" name="Porsche ME72: O2 sensor resistance ahead of c. c. bank 2" />
+        <value units="" conversion="((B20)*64)" name="Porsche ME72: O2 sensor resistance behind cat. c. bank 2" />
+      </values>
+    </command>
+    <command send="2106" skipCount="60">
+      <values>
+        <value units="C" conversion="((B31)*0.75-48)" name="Porsche ME72: Intake Air Temperature" />
+        <value units="C" conversion="((B32)*0.75-48)" name="Porsche ME72: Engine/Start Temperature" />
+        <value units="C" conversion="((B33)*0.75-48)" name="Porsche ME72: Engine Compartment Temperature" />
+        <value units="C" conversion="((B34)*0.75-48)" name="Porsche ME72: Engine Oil Temperature" />
+        <value units="RPM" conversion="(((B0+B1*256))*0.25)" name="Porsche ME72: RPM" />
+        <value units="%" conversion="(((B2+B3*256))/65536*1536)" name="Porsche ME72: Engine load" />
+        <value units="%" conversion="(((B7+B8*256))/65536*100)" name="Porsche ME72: Actual engine torque" />
+        <value units="hPa" conversion="((B22)*5)" name="Porsche ME72: Ambient pressure" />
+        <value units="kg/h" conversion="(((B25+B26*256))*0.1)" name="Porsche ME72: Hot film MAF" />
+        <value units="" conversion="((B28)/256*4)" name="Porsche ME72: Altitude correction factor" />
+        <value units="V" conversion="((B30)/256*19.46)" name="Porsche ME72: Supply voltage" />
+        <value units="C" conversion="((B35)*5-50)" name="Porsche ME72: Catalytic-converter temperature" />
+        <value units="°Crk" conversion="((B37-((B37&gt;&gt;7)*256))/255*191.25)" name="Porsche ME72: Ignition angle" />
+        <value units="RPM" conversion="((B40)*10)" name="Porsche ME72: Spec. rpm" />
+        <value units="%" conversion="(((B45+B46*256)-((B46&gt;&gt;7)*65536))/32768*100)" name="Porsche ME72: Loss adaptation idle" />
+        <value units="ms" conversion="(((B47+B48*256))/65536*209.6)" name="Porsche ME72: Ignition timing" />
+        <value units="°Crk" conversion="(((B49+B50*256)-((B50&gt;&gt;7)*65536))/64)" name="Porsche ME72: Camshaft position 1 deviation" />
+        <value units="°Crk" conversion="(((B51+B52*256)-((B52&gt;&gt;7)*65536))/64)" name="Porsche ME72: Camshaft position 2 deviation" />
+        <value units="°Crk" conversion="(((B53+B54*256)-((B54&gt;&gt;7)*65536))/256)" name="Porsche ME72: Actual angle for camshaft bank 1" />
+        <value units="°Crk" conversion="(((B55+B56*256)-((B56&gt;&gt;7)*65536))/256)" name="Porsche ME72: Actual angle for camshaft bank 2" />
+        <value units="kg/h" conversion="(((B57+B58*256))*0.1)" name="Porsche ME72: Mass air flow" />
+        <value units="" conversion="(((B59+B60*256)-((B60&gt;&gt;7)*65536))/65536*128)" name="Porsche ME72: Carbon Canister load" />
+      </values>
+    </command>
+    <command send="2107" skipCount="60">
+      <values>
+        <value units="hPa" conversion="(((B0+B1*256)-((B1&gt;&gt;7)*65536))/65536*64)" name="Porsche ME72: Tank pressure difference" />
+        <value units="" conversion="(((B2+B3*256))/10000*0.4)" name="Porsche ME72: Leakage volumetric flow" />
+        <value units="" conversion="((B4-((B4&gt;&gt;7)*256))/65536*512)" name="Porsche ME72: Control deviation tank diagnosis" />
+        <value units="" conversion="((B7)/256)" name="Porsche ME72: Mean amplitude behind cat. converter bank 1" />
+        <value units="s" conversion="(((B10+B11*256))*0.05)" name="Porsche ME72: Cat. conv. monitoring time bank 1" />
+        <value units="" conversion="((B14)/256)" name="Porsche ME72: Mean amplitude behind cat. converter bank 2" />
+        <value units="s" conversion="(((B17+B18*256))*0.05)" name="Porsche ME72: Cat. conv. monitoring time bank 2" />
+        <value units="" conversion="((B23))" name="Porsche ME72: Period counter bank 1" />
+        <value units="" conversion="((B24))" name="Porsche ME72: Period counter bank 2" />
+      </values>
+    </command>
+    <command send="2108" skipCount="60">
+      <values>
+        <value units="1/s²" conversion="((B0-((B0&gt;&gt;7)*256))*1.263)" name="Porsche ME72: Rough running" />
+        <value units="" conversion="((B35))" name="Porsche ME72: Cylinder-specific amplification factor Z4" />
+        <value units="" conversion="((B1))" name="Porsche ME72: State: Adaption 2" />
+        <value units="" conversion="((B2))" name="Porsche ME72: State: Adaption 3" />
+        <value units="" conversion="(((B3+B4*256)))" name="Porsche ME72: Misfire counter cylinder 1" />
+        <value units="" conversion="(((B5+B6*256)))" name="Porsche ME72: Misfire counter cylinder 6" />
+        <value units="" conversion="(((B7+B8*256)))" name="Porsche ME72: Misfire counter cylinder 2" />
+        <value units="" conversion="(((B9+B10*256)))" name="Porsche ME72: Misfire counter cylinder 4" />
+        <value units="" conversion="(((B11+B12*256)))" name="Porsche ME72: Misfire counter cylinder 3" />
+        <value units="" conversion="(((B13+B14*256)))" name="Porsche ME72: Misfire counter cylinder 5" />
+        <value units="" conversion="(((B15+B16*256)))" name="Porsche ME72: Ignition counter diagnosis" />
+        <value units="RPM" conversion="((B17)*40)" name="Porsche ME72: Misfire range minimum rpm" />
+        <value units="RPM" conversion="((B18)*40)" name="Porsche ME72: Misfire range maximum rpm" />
+        <value units="%" conversion="((B19)*0.75)" name="Porsche ME72: Misfire range minimum load" />
+        <value units="%" conversion="((B20)*0.75)" name="Porsche ME72: Misfire range maximum load" />
+        <value units="1/s²" conversion="(((B21+B22*256)-((B22&gt;&gt;7)*65536))/65536*323.21)" name="Porsche ME72: Engine roughness cylinder 1" />
+        <value units="1/s²" conversion="(((B23+B24*256)-((B24&gt;&gt;7)*65536))/65536*323.21)" name="Porsche ME72: Engine roughness cylinder 6" />
+        <value units="1/s²" conversion="(((B25+B26*256)-((B26&gt;&gt;7)*65536))/65536*323.21)" name="Porsche ME72: Engine roughness cylinder 2" />
+        <value units="1/s²" conversion="(((B27+B28*256)-((B28&gt;&gt;7)*65536))/65536*323.21)" name="Porsche ME72: Engine roughness cylinder 4" />
+        <value units="1/s²" conversion="(((B29+B30*256)-((B30&gt;&gt;7)*65536))/65536*323.21)" name="Porsche ME72: Engine roughness cylinder 3" />
+        <value units="1/s²" conversion="(((B31+B32*256)-((B32&gt;&gt;7)*65536))/65536*323.21)" name="Porsche ME72: Engine roughness cylinder 5" />
+      </values>
+    </command>
+    <command send="210A" skipCount="60">
+      <values>
+        <value units="%" conversion="(((B0+B1*256))/65536*100)" name="Porsche ME72: Pedal value" />
+        <value units="V" conversion="(((B2+B3*256))/65536*320)" name="Porsche ME72: Pedal encoder potentiometer 1" />
+        <value units="V" conversion="(((B4+B5*256))/65536*320)" name="Porsche ME72: Pedal encoder potentiometer 2" />
+        <value units="%" conversion="(((B12+B13*256))/65536*100)" name="Porsche ME72: Setpoint throttle" />
+        <value units="%" conversion="(((B14+B15*256)-((B15&gt;&gt;7)*65536))/65536*1600)" name="Porsche ME72: Actual value throttle" />
+        <value units="V" conversion="(((B16+B17*256))/65536*80.08)" name="Porsche ME72: Throttle position sensor 1" />
+        <value units="V" conversion="(((B18+B19*256))/65536*80.08)" name="Porsche ME72: Throttle position sensor 2" />
+        <value units="km/h" conversion="(((B20+B21*256))/65536*512)" name="Porsche ME72: Target speed cruise control" />
+        <value units="km/h" conversion="(((B22+B23*256))/65536*512)" name="Porsche ME72: Speed" />
+        <value units="%" conversion="(((B26+B27*256)-((B27&gt;&gt;7)*65536))/65536*1600)" name="Porsche ME72: Throttle plate angle potentiometer 1" />
+        <value units="%" conversion="(((B28+B29*256)-((B29&gt;&gt;7)*65536))/65536*1600)" name="Porsche ME72: Throttle plate angle potentiometer 2" />
+      </values>
+    </command>
+    <command send="210B" skipCount="60">
+      <values>
+        <value units="V" conversion="(((B0+B1*256))/65536*320)" name="Porsche ME72: Mass air flow sensor" />
+        <value units="V" conversion="((B15)/256*5)" name="Porsche ME72: O2 sensor heat. ahead of cat. conv. bank 1" />
+        <value units="V" conversion="((B16)/256*5)" name="Porsche ME72: O2 sensor heat. ahead of cat. conv. bank 2" />
+        <value units="V" conversion="((B17)/256*5)" name="Porsche ME72: O2 sensor heat. behind cat. conv. bank 1" />
+        <value units="V" conversion="((B18)/256*5)" name="Porsche ME72: O2 sensor heat. behind cat. conv. bank 2" />
+        <value units="V" conversion="((B19)/256*5)" name="Porsche ME72: Lamp dimming" />
+      </values>
+    </command>
+  </rotation>
+</OBD2>
