@@ -13,28 +13,28 @@
   <rotation>
     <command send="2106" skipCount="60">
       <values>
-        <value targetID="27" units="C" conversion="((B31)*0.75-48)" name="Porsche ME72: Intake Air Temperature" />
-        <value targetID="14" units="C" conversion="((B32)*0.75-48)" name="Porsche ME72: Engine/Start Temperature" />
-        <value targetID="173" units="C" conversion="((B33)*0.75-48)" name="Porsche ME72: Engine Compartment Temperature" />
-        <value targetID="153" units="C" conversion="((B34)*0.75-48)" name="Porsche ME72: Engine Oil Temperature" />
-        <value targetID="37" conversion="(((B0+B1*256))*0.25)" name="Porsche ME72: RPM" />
-        <value targetId="100" conversion="(((B2+B3*256))/65536*1536)" name="Porsche ME72: Engine load" />
-        <value conversion="(((B7+B8*256))/65536*100)" name="Porsche ME72: Actual engine torque" />
-        <value conversion="((B22)*5)" name="Porsche ME72: Ambient pressure" />
-        <value conversion="(((B25+B26*256))*0.1)" name="Porsche ME72: Hot film MAF" />
-        <value conversion="((B28)/256*4)" name="Porsche ME72: Altitude correction factor" />
-        <value targetId="12" conversion="((B30)/256*19.46)" name="Porsche ME72: Supply voltage" />
-        <value targetId="106" units="C" conversion="((B35)*5-50)" name="Porsche ME72: Catalytic-converter temperature" />
-        <value targetId="38" conversion="((B37-((B37&gt;&gt;7)*256))/255*191.25)" name="Porsche ME72: Ignition angle" />
-        <value conversion="((B40)*10)" name="Porsche ME72: Spec. rpm" />
-        <value conversion="(((B45+B46*256)-((B46&gt;&gt;7)*65536))/32768*100)" name="Porsche ME72: Loss adaptation idle" />
-        <value conversion="(((B47+B48*256))/65536*209.6)" name="Porsche ME72: Ignition timing" />
-        <value conversion="(((B49+B50*256)-((B50&gt;&gt;7)*65536))/64)" name="Porsche ME72: Camshaft position 1 deviation" />
-        <value conversion="(((B51+B52*256)-((B52&gt;&gt;7)*65536))/64)" name="Porsche ME72: Camshaft position 2 deviation" />
-        <value targetId="492" conversion="(((B53+B54*256)-((B54&gt;&gt;7)*65536))/256)" name="Porsche ME72: Actual angle for camshaft bank 1" />
-        <value targetId="494" conversion="(((B55+B56*256)-((B56&gt;&gt;7)*65536))/256)" name="Porsche ME72: Actual angle for camshaft bank 2" />
-        <value targetId="30" conversion="(((B57+B58*256))*0.1)" name="Porsche ME72: Mass air flow" />
-        <value conversion="(((B59+B60*256)-((B60&gt;&gt;7)*65536))/65536*128)" name="Porsche ME72: Carbon Canister load" />
+        <value targetID="27" units="C" conversion="((B31)*0.75-48)" name="Porsche ME78: Intake Air Temperature" />
+        <value targetID="14" units="C" conversion="((B32)*0.75-48)" name="Porsche ME78: Engine/Start Temperature" />
+        <value targetID="173" units="C" conversion="((B33)*0.75-48)" name="Porsche ME78: Engine Compartment Temperature" />
+        <value targetID="153" units="C" conversion="((B34)*0.75-48)" name="Porsche ME78: Engine Oil Temperature" />
+        <value targetID="37" conversion="(((B0+B1*256))*0.25)" name="Porsche ME78: RPM" />
+        <value targetId="100" conversion="(((B2+B3*256))/65536*1536)" name="Porsche ME78: Engine load" />
+        <value conversion="(((B7+B8*256))/65536*100)" name="Porsche ME78: Actual engine torque" />
+        <value conversion="((B22)*5)" name="Porsche ME78: Ambient pressure" />
+        <value conversion="(((B25+B26*256))*0.1)" name="Porsche ME78: Hot film MAF" />
+        <value conversion="((B28)/256*4)" name="Porsche ME78: Altitude correction factor" />
+        <value targetId="12" conversion="((B30)/256*19.46)" name="Porsche ME78: Supply voltage" />
+        <value targetId="106" units="C" conversion="((B35)*5-50)" name="Porsche ME78: Catalytic-converter temperature" />
+        <value targetId="38" conversion="((B37-((B37&gt;&gt;7)*256))/255*191.25)" name="Porsche ME78: Ignition angle" />
+        <value conversion="((B40)*10)" name="Porsche ME78: Spec. rpm" />
+        <value conversion="(((B45+B46*256)-((B46&gt;&gt;7)*65536))/32768*100)" name="Porsche ME78: Loss adaptation idle" />
+        <value conversion="(((B47+B48*256))/65536*209.6)" name="Porsche ME78: Ignition timing" />
+        <value conversion="(((B49+B50*256)-((B50&gt;&gt;7)*65536))/64)" name="Porsche ME78: Camshaft position 1 deviation" />
+        <value conversion="(((B51+B52*256)-((B52&gt;&gt;7)*65536))/64)" name="Porsche ME78: Camshaft position 2 deviation" />
+        <value targetId="492" conversion="(((B53+B54*256)-((B54&gt;&gt;7)*65536))/256)" name="Porsche ME78: Actual angle for camshaft bank 1" />
+        <value targetId="494" conversion="(((B55+B56*256)-((B56&gt;&gt;7)*65536))/256)" name="Porsche ME78: Actual angle for camshaft bank 2" />
+        <value targetId="30" conversion="(((B57+B58*256))*0.1)" name="Porsche ME78: Mass air flow" />
+        <value conversion="(((B59+B60*256)-((B60&gt;&gt;7)*65536))/65536*128)" name="Porsche ME78: Carbon Canister load" />
       </values>
     </command>
   </rotation>
