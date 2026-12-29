@@ -47,7 +47,6 @@ ATSH8111F1
   * It sends request `2106`
   * Uses the expression `AI*0.75-48` to convert to degrees C (although the Car Scanner app will automatically convert to the configured "presentation" units)
   * Has PID ID `100007` defined in the file, although this will be overridden when the file is imported (see Importing notes below).
-  * Its adapter command setting is `ATSP5\ATSH8111F1`, which allows the command to be sent using ISO 14230-4.
 [`dashboardv2.json`]
   * Page 1 contains a oil, coolant, and engine compartment gauge.
 
