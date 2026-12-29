@@ -1,12 +1,14 @@
 # Car Scanner custom configurations
 
 These files configure an oil-temperature display for the Porsche 996 OBD2
-project. The project targets the ME7.8 DME; the configuration uses KWP
+project. The project targets the ME7.8 DME, but for reading just temperatures, should work with ME7.2 as well.  The configuration uses KWP
 communication to access fields only exposed through KWP.
 
 ## Theory of Operation
 
-These settings were tested with a vLinker FS r2 adapter in Bluetooth MFi mode on iPhone.  The OBD standard PIDs (01 commands) are read using ISO 9141-2, and the custom/extended PIDs are accessed from the ECU via KWP ISO 14230-4.  The OBD adapter should be added in the Car Scanner app utilizing the ISO 9141-2 protocol (or just leave it on auto detect).  The custom PIDs defined in the files include the commands necessary to switch to ISO 14230-4.  These custom definitions allow both protocols to operate in the app at the same time so you can display either standard or custom PIDs on the same dashboard.
+These settings were tested with a vLinker FS r2 adapter in Bluetooth MFi mode on iPhone.  The OBD standard PIDs (01 commands) are read using ISO 9141-2, and custom/extended PIDs are accessed from the ECU via KWP ISO 14230-4.  The OBD adapter should be added in the Car Scanner app utilizing ISO 14230-4.  Getting both protocols to work at the same time might be possible, but adds a ton of latency switching back and forth from ISO 9141-2 to ISO 14230-4.  I recommend using a second app for "regular" OBD scanner type operations like reading and clearing fault codes or otherwise accessing "mode 01" PIDs.
+
+The setup described below limits the usability of the app to JUST the extended temperature values that we are reading from the manufacturer LID/PID fields.  It basically limits a TON of the rest of the features the app provides.  Be warned/aware.
 
 ## From Scratch Setup
 
@@ -20,24 +22,38 @@ These settings were tested with a vLinker FS r2 adapter in Bluetooth MFi mode on
 8. At this point you need to be in the car with your OBD adapter installed on the OBD port and the key/ignition in the ON position.  Press the big green CONNECT button and select the appropriate settings for your adapter.  This was tested with a vLinker FS which is "Bluetooth MFi".  This is where the work flow gets a little wonky.  I had to pair the vLinker FS through the iPhone settings first.  No matter what I did the adapter would not show up within the Car Scanner app Bluetooth scan, but when I selected "Next" without having an adapter added it took me to a page to select the now already paired vLinkerFS.
 9. Hit the big green CONNECT button at the bottom and validate that the "standard" settings allow you to access the ECU. (ELM connected, ECU connected)
 
-From here you have a "standard" setup and we can now move on to moving the files over and importing them. 
+From here you have a "standard" setup allowing mode 01 PID access, but we need to tune a few things to get to the oil tmep. 
+
+10. Settings->OBD-II ELM327 Adapter: The custom PIDs that we import below don't work well with some of the compatibility and optimizations the app uses.  Disable all of these in the Settings->OBD-II ELM327 Adapter->[Optimizations, Compatibility patches] menus.
+11. Settings->OBD-II ELM327 Adapter->ECU connection settings: We need to change a bunch in here.  
+11a. The custom PIDs that we import below don't work well in combination with the standard mode 01 PIDs.  Disable standard OBD2 PIDs in Settings->OBD-II ELM327 Adapter->ECU connection settings.
+11b. We need to use a custom inittialization string.  Under Settings->OBD-II ELM327 Adapter->ECU connection settings select "Custom" and change the custom initialization string to match:
+ATD
+ATZ
+ATE0
+ATS0
+ATH0
+ATL0
+ATKW0
+ATSP5
+ATSH8111F1
+11c. Make sure the following fields are blank: decode positive response to confirm successful connection (unchecked)
+11d. Custom functional header, PID command to check connection, and tester present command should all be blank
+
 
 ## Files
 
-[`custompids.csp`] defines the oil-temperature custom PID.
+[`custompids.csp`] defines the temperature custom PIDs.
   * It sends request `2106`
   * Uses the expression `AI*0.75-48` to convert to degrees C (although the Car Scanner app will automatically convert to the configured "presentation" units)
   * Has PID ID `100007` defined in the file, although this will be overridden when the file is imported (see Importing notes below).
   * Its adapter command setting is `ATSP5\ATSH8111F1`, which allows the command to be sent using ISO 14230-4.
-[`dashboardv2.json`] defines a two-page dashboard.
-  * Page 1 contains a gauge connected to PID ID `100007`
-  * Page 2 is empty.
+[`dashboardv2.json`]
+  * Page 1 contains a oil, coolant, and engine compartment gauge.
 
 Move the files to your device using web download or similar methods.
 
 ## Importing
-
-Once the "standard" setup is complete, pickup here.
 
 1. Import `custompids.csp` into Car Scanner using the Settings->Sensors->User-created (custom) sensors->Import button.  Select the file from wherever it was downloaded and saved.  You will see "Oil Temperature" appear.  TAKE NOTE OF THE ID=###### in the listing!!  If you're installing from scratch, this should be ID=100001.
 2. Import `dashboardv2.json` as a dashboard using Settings->Dashboard->Restore Dashboard.  It performs this import silently.
