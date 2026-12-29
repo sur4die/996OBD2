@@ -49,7 +49,7 @@ def fast_init(link):
         print(" NO RESPONSE", flush=True)
         return False, out + ["(no prompt from adapter)"]
     flat = "".join(out).upper().replace(" ", "")
-    ok = "OK" in flat and not any(w in flat for w in ERR_WORDS)
+    ok = "OK" in flat and not any(w in flat for w in ERR_WORDS if w != "BUSINIT")
     print(" ->", out, flush=True)
     return ok, out
 
@@ -59,7 +59,7 @@ def init_adapter(link, header=None):
         print(HINT)
         return False, ["no response to ATZ"]
     time.sleep(0.5)
-    for c in ("ATE0", "ATL0", "ATS0", "ATH1", "ATSP5", "ATST FF"):
+    for c in ("ATE0", "ATL0", "ATS0", "ATH1", "ATSP5", "ATKW0", "ATST FF"):
         if not _step(link, c):
             print(HINT)
             return False, ["no response to " + c]
@@ -173,13 +173,23 @@ def watch(link, args):
 
 
 # ---------------------------------------------------------------- entry point
+def parse_lid(value):
+    try:
+        lid = int(value, 0)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("LID must be an integer, e.g. 0x01") from exc
+    if not 0 <= lid <= 0xFF:
+        raise argparse.ArgumentTypeError("LID must be in range 0x00..0xFF")
+    return lid
+
+
 def build_parser():
     ap = argparse.ArgumentParser(prog="run", description="Read-only KWP2000 LID tools")
     ap.add_argument("mode", choices=["sweep", "ident", "watch", "init"])
     ap.add_argument("--header", help='ATSH header bytes, e.g. "81 10 F1" (omit for ELM default)')
-    ap.add_argument("--start", type=lambda x: int(x, 0), default=0x00)
-    ap.add_argument("--end", type=lambda x: int(x, 0), default=0xFF)
-    ap.add_argument("--lid", type=lambda x: int(x, 0), help="LID for watch mode")
+    ap.add_argument("--start", type=parse_lid, default=0x00)
+    ap.add_argument("--end", type=parse_lid, default=0xFF)
+    ap.add_argument("--lid", type=parse_lid, help="LID for watch mode")
     ap.add_argument("--delay", type=float, default=0.05, help="pause between requests (s)")
     ap.add_argument("--interval", type=float, default=0.5, help="watch poll interval (s)")
     ap.add_argument("--max-errors", type=int, default=8)
@@ -191,7 +201,10 @@ def build_parser():
 
 
 def run(link, argv):
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.mode == "sweep" and args.start > args.end:
+        parser.error("--start must be less than or equal to --end")
 
     if not args.no_init or args.mode == "init":
         print("Initialising adapter...")

@@ -30,6 +30,7 @@ import traceback
 
 try:
     import serial
+    from serial.tools import list_ports
 except ImportError:
     sys.exit("pyserial is required:  pip install pyserial")
 
@@ -193,7 +194,16 @@ def main():
 
     link = SerialLink(args.port, args.baud, args.timeout)
     link.trace = args.trace
-    link.open()
+    try:
+        link.open()
+    except serial.SerialException as e:
+        available_ports = list(list_ports.comports())
+        if available_ports:
+            ports = ", ".join("%s (%s)" % (port.device, port.description) for port in available_ports)
+            detail = "Detected serial ports: " + ports
+        else:
+            detail = "No serial ports were detected. Connect the adapter and check its driver and Device Manager."
+        sys.exit("Could not open %s: %s\n%s" % (args.port, e, detail))
     link.resync()  # clear any leftover state from a previous session
     try:
         Console(link).cmdloop()
