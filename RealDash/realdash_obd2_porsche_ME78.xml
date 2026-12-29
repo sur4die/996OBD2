@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OBD2>
+  <init>
+    <command send="ATZ"/>
+    <command send="ATE0"/>
+    <command send="ATH0"/>
+    <command send="ATL0"/>
+    <command send="ATS0"/>
+    <command send="ATSP5"/>
+    <command send="ATSH8111F1"/>
+    <command send="ATWM8111F13E"/>
+  </init>
+
+  <rotation>
+    <!-- The mapping CSV uses zero-based payload offsets; RealDash B indexes include 61 and the LID. -->
+    <!-- Disabled selected command: 2104.
+    <command send="2104" skipCount="0">
+      <values>
+        <value name="ME78: O2 Integrator LID 04 (%)" conversion="(B3*2)/256"/>
+        <value name="ME78: FRA Bank 1 (%)" conversion="(B5*512)/65536"/>
+        <value name="ME78: RKAT Bank 1" conversion="((B7*256)+B6)*3072/65536"/>
+        <value name="ME78: Relative Fuel Quantity Bank 1" conversion="((B9*256)+B8)*3072/65536"/>
+        <value name="ME78: O2 Voltage Ahead of Cat Bank 1" conversion="(B10*0.0052156)-0.2"/>
+        <value name="ME78: O2 Voltage Behind Cat Bank 1" conversion="(B11*0.0052156)-0.2"/>
+        <value name="ME78: O2 Regulator Delay Bank 1" conversion="B12/100"/>
+        <value name="ME78: O2 Signal Period Bank 1" conversion="((B19*256)+B18)/100"/>
+        <value name="ME78: O2 Resistance Ahead of Cat Bank 1" conversion="B21*64"/>
+        <value name="ME78: O2 Resistance Behind Cat Bank 1" conversion="B22*64"/>
+      </values>
+    </command>
+    -->
+
+    <!-- Disabled selected command: 2105.
+    <command send="2105" skipCount="0">
+      <values>
+        <value name="ME78: O2 Integrator LID 05 (%)" conversion="(B3*2)/256"/>
+        <value name="ME78: FRA Bank 2 (%)" conversion="(B5*512)/65536"/>
+        <value name="ME78: RKAT Bank 2" conversion="((B7*256)+B6)*3072/65536"/>
+        <value name="ME78: Relative Fuel Quantity Bank 2" conversion="((B9*256)+B8)*3072/65536"/>
+        <value name="ME78: O2 Voltage Ahead of Cat Bank 2" conversion="(B10*0.0052156)-0.2"/>
+        <value name="ME78: O2 Voltage Behind Cat Bank 2" conversion="(B11*0.0052156)-0.2"/>
+        <value name="ME78: O2 Regulator Delay Bank 2" conversion="B12/100"/>
+        <value name="ME78: O2 Signal Period Bank 2" conversion="((B19*256)+B18)/100"/>
+        <value name="ME78: O2 Resistance Ahead of Cat Bank 2" conversion="B21*64"/>
+        <value name="ME78: O2 Resistance Behind Cat Bank 2" conversion="B22*64"/>
+      </values>
+    </command>
+    -->
+
+    <command send="2106" skipCount="0">
+      <values>
+        <!-- RealDash targetId 37: engine speed (RPM). -->
+        <value targetId="37" conversion="B3*64"/>
+        <!-- RealDash targetId 100: calculated engine load (%). -->
+        <value targetId="100" conversion="((B4+(B5*256))*1536)/65536"/>
+        <value name="ME78: Actual Engine Torque (%)" conversion="((B9+(B10*256))*100)/65536"/>
+        <!-- RealDash targetId 11: barometric pressure. -->
+        <value targetId="11" conversion="B24*0.5"/>
+        <value name="ME78: Hot Film MAF (kg/h)" conversion="(B27+(B28*256))*0.1"/>
+        <value name="ME78: Altitude Correction Factor" conversion="(B30*4)/256"/>
+        <!-- RealDash targetId 12: battery voltage. -->
+        <value targetId="12" conversion="(B32*19.46)/256"/>
+        <!-- RealDash targetId 27: intake air temperature. -->
+        <value targetId="27" units="C" conversion="(B33*0.75)-48"/>
+        <!-- RealDash targetId 14: engine coolant temperature. -->
+        <value targetId="14" units="C" conversion="(B34*0.75)-48"/>
+        <value name="ME78: Engine Compartment Temperature" units="C" conversion="(B35*0.75)-48"/>
+        <!-- RealDash targetId 152: engine oil temperature. -->
+        <value targetId="152" units="C" conversion="(B36*0.75)-48"/>
+        <value name="ME78: Catalytic Converter Temperature" units="C" conversion="(B37*5)-50"/>
+        <!-- RealDash targetId 38: spark advance. -->
+        <value targetId="38" conversion="(B39*191.25)/255"/>
+        <value name="ME78: Specified RPM" conversion="B42*10"/>
+        <value name="ME78: Idle Loss Adaptation (%)" conversion="((B48*256)+B47)*100/32768"/>
+        <value name="ME78: Ignition Timing (ms)" conversion="((B50*256)+B49)*209.6/65536"/>
+        <value name="ME78: Camshaft Position 1 Deviation" conversion="((B52*256)+B51)/64"/>
+        <value name="ME78: Camshaft Position 2 Deviation" conversion="((B54*256)+B53)/64"/>
+        <value name="ME78: Actual Camshaft Angle Bank 1" conversion="((B56*256)+B55)/256"/>
+        <value name="ME78: Actual Camshaft Angle Bank 2" conversion="((B58*256)+B57)/256"/>
+        <!-- RealDash targetId 30: mass air flow rate (g/s). -->
+        <value targetId="30" conversion="((B59+(B60*256))*0.1)/3.6"/>
+        <value name="ME78: Carbon Canister Load" conversion="((B62*256)+B61)*128/65536"/>
+      </values>
+    </command>
+
+    <!-- Disabled selected commands: 2107, 2108, 210A, and 210B.
+    <command send="2107" skipCount="0">
+      <values>
+        <value name="ME78: Tank Pressure Difference (hPa)" conversion="((B3*256)+B2)*64/65536"/>
+        <value name="ME78: Leakage Volumetric Flow" conversion="((B5*256)+B4)*0.4/10000"/>
+        <value name="ME78: Tank Diagnosis Control Deviation" conversion="B6*512/65536"/>
+        <value name="ME78: Mean Amplitude Behind Cat Bank 1" conversion="B9/256"/>
+        <value name="ME78: Cat Monitoring Time Bank 1 (s)" conversion="((B13*256)+B12)*0.05"/>
+        <value name="ME78: Mean Amplitude Behind Cat Bank 2" conversion="B16/256"/>
+        <value name="ME78: Cat Monitoring Time Bank 2 (s)" conversion="((B20*256)+B19)*0.05"/>
+        <value name="ME78: Period Counter Bank 1" conversion="B25"/>
+        <value name="ME78: Period Counter Bank 2" conversion="B26"/>
+      </values>
+    </command>
+
+    <command send="2108" skipCount="0">
+      <values>
+        <value name="ME78: Rough Running" conversion="B2*1.263"/>
+        <value name="ME78: Adaptation State 2" conversion="B3"/>
+        <value name="ME78: Adaptation State 3" conversion="B4"/>
+        <value name="ME78: Misfire Counter Cylinder 1" conversion="B5+(B6*256)"/>
+        <value name="ME78: Misfire Counter Cylinder 6" conversion="B7+(B8*256)"/>
+        <value name="ME78: Misfire Counter Cylinder 2" conversion="B9+(B10*256)"/>
+        <value name="ME78: Misfire Counter Cylinder 4" conversion="B11+(B12*256)"/>
+        <value name="ME78: Misfire Counter Cylinder 3" conversion="B13+(B14*256)"/>
+        <value name="ME78: Misfire Counter Cylinder 5" conversion="B15+(B16*256)"/>
+        <value name="ME78: Ignition Counter Diagnosis" conversion="B17+(B18*256)"/>
+        <value name="ME78: Misfire Range Minimum RPM" conversion="B19*40"/>
+        <value name="ME78: Misfire Range Maximum RPM" conversion="B20*40"/>
+        <value name="ME78: Misfire Range Minimum Load" conversion="B21*0.75"/>
+        <value name="ME78: Misfire Range Maximum Load" conversion="B22*0.75"/>
+        <value name="ME78: Engine Roughness Cylinder 1" conversion="(B23+(B24*256))*323.21/65536"/>
+        <value name="ME78: Engine Roughness Cylinder 6" conversion="(B25+(B26*256))*323.21/65536"/>
+        <value name="ME78: Engine Roughness Cylinder 2" conversion="(B27+(B28*256))*323.21/65536"/>
+        <value name="ME78: Engine Roughness Cylinder 4" conversion="(B29+(B30*256))*323.21/65536"/>
+        <value name="ME78: Engine Roughness Cylinder 3" conversion="(B31+(B32*256))*323.21/65536"/>
+        <value name="ME78: Engine Roughness Cylinder 5" conversion="(B33+(B34*256))*323.21/65536"/>
+        <value name="ME78: Cylinder-Specific Amplification Factor Z4" conversion="B37"/>
+      </values>
+    </command>
+
+    <command send="210A" skipCount="0">
+      <values>
+        <value name="ME78: Accelerator Pedal Value (%)" conversion="(B2+(B3*256))*100/65536"/>
+        <value name="ME78: Pedal Encoder Potentiometer 1 (V)" conversion="(B4+(B5*256))*320/65536"/>
+        <value name="ME78: Pedal Encoder Potentiometer 2 (V)" conversion="(B6+(B7*256))*320/65536"/>
+        <value name="ME78: Throttle Setpoint (%)" conversion="(B14+(B15*256))*100/65536"/>
+        <value targetId="42" conversion="(B16+(B17*256))*1600/65536"/>
+        <value name="ME78: Throttle Position Sensor 1 (V)" conversion="(B18+(B19*256))*80.08/65536"/>
+        <value name="ME78: Throttle Position Sensor 2 (V)" conversion="(B20+(B21*256))*80.08/65536"/>
+        <value name="ME78: Cruise Control Target Speed (km/h)" conversion="(B22+(B23*256))*512/65536"/>
+        <value targetId="64" units="km/h" conversion="(B24+(B25*256))*512/65536"/>
+        <value name="ME78: Throttle Plate Angle Potentiometer 1 (%)" conversion="(B28+(B29*256))*1600/65536"/>
+        <value name="ME78: Throttle Plate Angle Potentiometer 2 (%)" conversion="(B30+(B31*256))*1600/65536"/>
+      </values>
+    </command>
+
+    <command send="210B" skipCount="0">
+      <values>
+        <value name="ME78: MAF Sensor Voltage" conversion="(B2+(B3*256))*320/65536"/>
+        <value name="ME78: O2 Heater Ahead of Cat Bank 1 (V)" conversion="B17*5/256"/>
+        <value name="ME78: O2 Heater Ahead of Cat Bank 2 (V)" conversion="B18*5/256"/>
+        <value name="ME78: O2 Heater Behind Cat Bank 1 (V)" conversion="B19*5/256"/>
+        <value name="ME78: O2 Heater Behind Cat Bank 2 (V)" conversion="B20*5/256"/>
+        <value name="ME78: Lamp Dimming" conversion="B21*5/256"/>
+      </values>
+    </command>
+    -->
+  </rotation>
+</OBD2>
+
